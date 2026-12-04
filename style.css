@@ -952,6 +952,68 @@ footer {
 }
 
 /* =========================================
+   8. MINI AVATAR INTERACTIVO (ESQUINA INFERIOR DERECHA)
+========================================= */
+.mini-avatar {
+    position: fixed;
+    right: 14px;
+    bottom: 14px;
+    z-index: 90;
+    width: 78px;
+    height: 78px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.avatar-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.avatar-layer[hidden] {
+    display: none;
+}
+
+.mini-avatar.is-popping {
+    animation: avatarPop 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes avatarPop {
+    0% {
+        transform: scale(1);
+    }
+    45% {
+        transform: scale(1.1) translateY(-3px);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@media (hover: hover) {
+    .mini-avatar:hover {
+        transform: scale(1.06) translateY(-2px);
+    }
+}
+
+.mini-avatar:focus-visible {
+    outline: 2px solid var(--color-hush);
+    outline-offset: 4px;
+    border-radius: 12px;
+}
+
+/* =========================================
    7. TABLETS Y ESCRITORIO (>= 768px)
 ========================================= */
 @media (min-width: 768px) {
@@ -1051,6 +1113,13 @@ footer {
         justify-content: space-between;
         text-align: left;
     }
+
+    .mini-avatar {
+        right: 24px;
+        bottom: 24px;
+        width: 136px;
+        height: 136px;
+    }
 }
 
 @media (min-width: 900px) {
@@ -1085,5 +1154,11 @@ footer {
         animation: none;
         opacity: 0.7;
         transform: translate(-50%, -50%);
+    }
+
+    .mini-avatar,
+    .mini-avatar.is-popping {
+        animation: none;
+        transition: none;
     }
 }

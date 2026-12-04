@@ -641,3 +641,77 @@ albumCards.forEach((card) => {
         requestAnimationFrame(loop);
     }
 })();
+
+// 11. MINI AVATAR INTERACTIVO (4 PEINADOS + BOCAS ALEATORIAS EN CADA CLIC)
+(() => {
+    const avatarEl = document.getElementById("mini-avatar");
+    const baseImg = document.getElementById("avatar-base");
+    const mouthImg = document.getElementById("avatar-mouth");
+    if (!avatarEl || !baseImg || !mouthImg) return;
+
+    const hairs = [
+        "image/avatar/1.png",
+        "image/avatar/2.png",
+        "image/avatar/3.png",
+        "image/avatar/4.png"
+    ];
+    // null = boca original del dibujo; boca1 y boca2 = bocas superpuestas
+    const mouths = [
+        null,
+        "image/avatar/boca1.png",
+        "image/avatar/boca2.png"
+    ];
+
+    // Precargar y decodificar imágenes para cambios instantáneos y sincronizados
+    const preloadMap = new Map();
+    [...hairs, ...mouths.filter(Boolean)].forEach((src) => {
+        const img = new Image();
+        img.src = src;
+        preloadMap.set(src, img);
+    });
+
+    let currentHair = 0;
+    let currentMouth = 0;
+
+    function applyAvatar(hairIdx, mouthIdx) {
+        baseImg.src = hairs[hairIdx];
+        if (mouths[mouthIdx]) {
+            mouthImg.src = mouths[mouthIdx];
+            mouthImg.hidden = false;
+        } else {
+            mouthImg.hidden = true;
+        }
+
+        avatarEl.classList.remove("is-popping");
+        void avatarEl.offsetWidth;
+        avatarEl.classList.add("is-popping");
+    }
+
+    function randomizeAvatar() {
+        let nextHair = currentHair;
+        let nextMouth = currentMouth;
+
+        // Asegura que siempre cambie al menos peinado o boca
+        while (nextHair === currentHair && nextMouth === currentMouth) {
+            nextHair = Math.floor(Math.random() * hairs.length);
+            nextMouth = Math.floor(Math.random() * mouths.length);
+        }
+
+        currentHair = nextHair;
+        currentMouth = nextMouth;
+
+        const targetHairSrc = hairs[currentHair];
+        const preloadedHair = preloadMap.get(targetHairSrc);
+
+        // Si el peinado ya está listo en memoria, cambia ambos al mismo tiempo; si no, espera a que cargue
+        if (preloadedHair && preloadedHair.complete && preloadedHair.naturalWidth > 0) {
+            applyAvatar(currentHair, currentMouth);
+        } else if (preloadedHair) {
+            preloadedHair.addEventListener("load", () => applyAvatar(currentHair, currentMouth), { once: true });
+        } else {
+            applyAvatar(currentHair, currentMouth);
+        }
+    }
+
+    document.addEventListener("click", randomizeAvatar);
+})();
