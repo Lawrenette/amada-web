@@ -954,6 +954,55 @@ footer {
 /* =========================================
    8. MINI AVATAR INTERACTIVO (ESQUINA INFERIOR DERECHA)
 ========================================= */
+/* Burbuja de diálogo sutil sobre el mini avatar */
+.avatar-bubble {
+    --bubble-color: var(--color-hush);
+
+    position: fixed;
+    right: 14px;
+    bottom: 100px;
+    z-index: 91;
+    max-width: min(230px, calc(100vw - 28px));
+    padding: 10px 14px;
+    border-radius: 14px 14px 4px 14px;
+    border: 1px solid var(--bubble-color);
+    background-color: color-mix(in oklab, var(--bubble-color) 12%, rgba(16, 16, 26, 0.92));
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--bubble-color);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: center;
+    white-space: pre-line;
+    box-shadow:
+        0 8px 22px rgba(0, 0, 0, 0.38),
+        0 0 14px color-mix(in oklab, var(--bubble-color) 22%, transparent);
+    pointer-events: none;
+    user-select: none;
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+    transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, color 0.28s ease;
+}
+
+.avatar-bubble::after {
+    content: "";
+    position: absolute;
+    right: 18px;
+    bottom: -6px;
+    width: 10px;
+    height: 10px;
+    background-color: color-mix(in oklab, var(--bubble-color) 12%, rgba(16, 16, 26, 0.92));
+    border-right: 1px solid var(--bubble-color);
+    border-bottom: 1px solid var(--bubble-color);
+    transform: rotate(45deg);
+}
+
+.avatar-bubble.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
 .mini-avatar {
     position: fixed;
     right: 14px;
@@ -1114,6 +1163,18 @@ footer {
         text-align: left;
     }
 
+    .avatar-bubble {
+        right: 24px;
+        bottom: 168px;
+        max-width: 265px;
+        padding: 11px 16px;
+        font-size: 12.5px;
+    }
+
+    .avatar-bubble::after {
+        right: 30px;
+    }
+
     .mini-avatar {
         right: 24px;
         bottom: 24px;
@@ -1157,7 +1218,8 @@ footer {
     }
 
     .mini-avatar,
-    .mini-avatar.is-popping {
+    .mini-avatar.is-popping,
+    .avatar-bubble {
         animation: none;
         transition: none;
     }

@@ -642,11 +642,12 @@ albumCards.forEach((card) => {
     }
 })();
 
-// 11. MINI AVATAR INTERACTIVO (4 PEINADOS + BOCAS ALEATORIAS EN CADA CLIC)
+// 11. MINI AVATAR INTERACTIVO (4 PEINADOS + BOCAS + BURBUJA DE DIÁLOGO CADA 2 CLICS)
 (() => {
     const avatarEl = document.getElementById("mini-avatar");
     const baseImg = document.getElementById("avatar-base");
     const mouthImg = document.getElementById("avatar-mouth");
+    const bubbleEl = document.getElementById("avatar-bubble");
     if (!avatarEl || !baseImg || !mouthImg) return;
 
     const hairs = [
@@ -662,6 +663,66 @@ albumCards.forEach((card) => {
         "image/avatar/boca2.png"
     ];
 
+    const bubbleColors = ["#b178d2", "#ffaee1", "#a6f3fe"];
+    const phrases = [
+        {
+            es: "¿A qué suena el silencio?",
+            en: "What does silence sound like?"
+        },
+        {
+            es: "Estoy afinando una melodía nueva",
+            en: "I'm tuning a new melody"
+        },
+        {
+            es: "Entre luces y sombras, mi voz te encontrará.",
+            en: "Through light and shadows, my voice will find you"
+        },
+        {
+            es: "¿Ya escuchaste Hush?",
+            en: "Have you listened to Hush yet?"
+        },
+        {
+            es: "En Astera las estrellas nunca duermen",
+            en: "In Astera, the stars never sleep"
+        },
+        {
+            es: "Guardo mis mejores secretos dentro de Hush",
+            en: "I keep my best secrets hidden inside Hush"
+        },
+        {
+            es: "A veces siento que algo me atrae hacia tu mundo",
+            en: "Sometimes I feel something pulling me toward your world"
+        },
+        {
+            es: "¿Me escuchas bien desde el otro lado de la pantalla?",
+            en: "Can you hear me clearly from the other side of the screen?"
+        },
+        {
+            es: "The world doesn't look like a fairytale... ♪",
+            en: "The world doesn't look like a fairytale... ♪"
+        },
+        {
+            es: "I don't know why we never tried... ♪",
+            en: "I don't know why we never tried... ♪"
+        },
+        {
+            es: "Come inside, the door is open... ♪",
+            en: "Come inside, the door is open... ♪"
+        },
+        {
+            es: "Every picture tells a story... ♪",
+            en: "Every picture tells a story... ♪"
+        },
+        {
+            es: "La-la-lie... ♪",
+            en: "La-la-lie... ♪"
+        },
+        {
+            es: "Shhh...",
+            en: "Shhh..."
+        }
+    ];
+
     // Precargar y decodificar imágenes para cambios instantáneos y sincronizados
     const preloadMap = new Map();
     [...hairs, ...mouths.filter(Boolean)].forEach((src) => {
@@ -672,6 +733,48 @@ albumCards.forEach((card) => {
 
     let currentHair = 0;
     let currentMouth = 0;
+    let clickCount = 0;
+    let lastPhraseIdx = -1;
+    let colorIdx = 0;
+    let hideTimer = null;
+
+    function getActiveLang() {
+        return btnEn && btnEn.classList.contains("active") ? "en" : "es";
+    }
+
+    function showRandomBubble() {
+        if (!bubbleEl) return;
+
+        let nextPhraseIdx = lastPhraseIdx;
+        while (nextPhraseIdx === lastPhraseIdx) {
+            nextPhraseIdx = Math.floor(Math.random() * phrases.length);
+        }
+        lastPhraseIdx = nextPhraseIdx;
+
+        const lang = getActiveLang();
+        const color = bubbleColors[colorIdx % bubbleColors.length];
+        colorIdx += 1;
+
+        bubbleEl.style.setProperty("--bubble-color", color);
+        bubbleEl.textContent = phrases[lastPhraseIdx][lang];
+        bubbleEl.classList.add("is-visible");
+        bubbleEl.setAttribute("aria-hidden", "false");
+
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => {
+            bubbleEl.classList.remove("is-visible");
+            bubbleEl.setAttribute("aria-hidden", "true");
+        }, 4500);
+    }
+
+    function refreshBubbleLang() {
+        if (bubbleEl && bubbleEl.classList.contains("is-visible") && lastPhraseIdx >= 0) {
+            bubbleEl.textContent = phrases[lastPhraseIdx][getActiveLang()];
+        }
+    }
+
+    if (btnEs) btnEs.addEventListener("click", refreshBubbleLang);
+    if (btnEn) btnEn.addEventListener("click", refreshBubbleLang);
 
     function applyAvatar(hairIdx, mouthIdx) {
         baseImg.src = hairs[hairIdx];
@@ -688,6 +791,8 @@ albumCards.forEach((card) => {
     }
 
     function randomizeAvatar() {
+        clickCount += 1;
+
         let nextHair = currentHair;
         let nextMouth = currentMouth;
 
@@ -710,6 +815,10 @@ albumCards.forEach((card) => {
             preloadedHair.addEventListener("load", () => applyAvatar(currentHair, currentMouth), { once: true });
         } else {
             applyAvatar(currentHair, currentMouth);
+        }
+
+        if (clickCount % 2 === 0) {
+            showRandomBubble();
         }
     }
 
