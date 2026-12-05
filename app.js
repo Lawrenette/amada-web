@@ -737,6 +737,16 @@ albumCards.forEach((card) => {
     let lastPhraseIdx = -1;
     let colorIdx = 0;
     let hideTimer = null;
+    let autoTimer = null;
+
+    function resetAutoBubbleTimer() {
+        if (autoTimer) clearInterval(autoTimer);
+        autoTimer = setInterval(() => {
+            if (!document.hidden) {
+                showRandomBubble();
+            }
+        }, 10000);
+    }
 
     function getActiveLang() {
         return btnEn && btnEn.classList.contains("active") ? "en" : "es";
@@ -765,6 +775,8 @@ albumCards.forEach((card) => {
             bubbleEl.classList.remove("is-visible");
             bubbleEl.setAttribute("aria-hidden", "true");
         }, 4500);
+
+        resetAutoBubbleTimer();
     }
 
     function refreshBubbleLang() {
@@ -823,4 +835,5 @@ albumCards.forEach((card) => {
     }
 
     document.addEventListener("click", randomizeAvatar);
+    resetAutoBubbleTimer();
 })();
