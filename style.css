@@ -669,33 +669,33 @@ header > :not(.header-glitter-canvas) {
     -webkit-backface-visibility: hidden;
 }
 
-/* Capa interna: recorte fijo de estrellas (mask) + fondo arcoíris pastel móvil (300%) */
+/* Capa interna: estrellas delicadas en bordes/esquinas (centro limpio) + foil metálico en bandas cortas */
 .album-holo-foil {
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background-image: linear-gradient(
+    background-image: repeating-linear-gradient(
         125deg,
-        #FFB4D8 0%,
-        #A6D8F0 18%,
-        #FFF0A6 36%,
-        #C3B4FF 54%,
-        #FFB4D8 72%,
-        #A6D8F0 88%,
-        #FFF0A6 100%
+        #FFB4D8 0px,
+        #FFF0A6 28px,
+        #A6D8F0 56px,
+        #ffffff 70px,
+        #C3B4FF 88px,
+        #FFB4D8 115px
     );
-    background-size: 300% 300%;
+    background-size: 260% 260%;
     background-position: var(--fx) var(--my);
-    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='%23000'%3E%3Cpath d='M22 14l2.4 6.6L31 23l-6.6 2.4L22 32l-2.4-6.6L13 23l6.6-2.4z'/%3E%3Cpath d='M78 18l1.6 4.4L84 24l-4.4 1.6L78 30l-1.6-4.4L72 24l4.4-1.6z'/%3E%3Cpath d='M118 38l3 8 8 3-8 3-3 8-3-8-8-3 8-3z'/%3E%3Cpath d='M48 56l2 5.5L55.5 63.5 50 65.5 48 71l-2-5.5-5.5-2 5.5-2z'/%3E%3Cpath d='M96 76l1.5 4L101.5 81.5 97.5 83 96 87l-1.5-4-4-1.5 4-1.5z'/%3E%3Cpath d='M24 98l2.6 7 7 2.6-7 2.6-2.6 7-2.6-7-7-2.6 7-2.6z'/%3E%3Cpath d='M74 112l2.2 5.8 5.8 2.2-5.8 2.2-2.2 5.8-2.2-5.8-5.8-2.2 5.8-2.2z'/%3E%3Cpath d='M122 106l1.4 3.6 3.6 1.4-3.6 1.4-1.4 3.6-1.4-3.6-3.6-1.4 3.6-1.4z'/%3E%3Ccircle cx='54' cy='26' r='1.6'/%3E%3Ccircle cx='106' cy='16' r='1.3'/%3E%3Ccircle cx='14' cy='60' r='1.4'/%3E%3Ccircle cx='82' cy='54' r='1.8'/%3E%3Ccircle cx='128' cy='74' r='1.3'/%3E%3Ccircle cx='56' cy='94' r='1.5'/%3E%3Ccircle cx='104' cy='124' r='1.6'/%3E%3Ccircle cx='38' cy='128' r='1.2'/%3E%3C/g%3E%3C/svg%3E");
-    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='%23000'%3E%3Cpath d='M22 14l2.4 6.6L31 23l-6.6 2.4L22 32l-2.4-6.6L13 23l6.6-2.4z'/%3E%3Cpath d='M78 18l1.6 4.4L84 24l-4.4 1.6L78 30l-1.6-4.4L72 24l4.4-1.6z'/%3E%3Cpath d='M118 38l3 8 8 3-8 3-3 8-3-8-8-3 8-3z'/%3E%3Cpath d='M48 56l2 5.5L55.5 63.5 50 65.5 48 71l-2-5.5-5.5-2 5.5-2z'/%3E%3Cpath d='M96 76l1.5 4L101.5 81.5 97.5 83 96 87l-1.5-4-4-1.5 4-1.5z'/%3E%3Cpath d='M24 98l2.6 7 7 2.6-7 2.6-2.6 7-2.6-7-7-2.6 7-2.6z'/%3E%3Cpath d='M74 112l2.2 5.8 5.8 2.2-5.8 2.2-2.2 5.8-2.2-5.8-5.8-2.2 5.8-2.2z'/%3E%3Cpath d='M122 106l1.4 3.6 3.6 1.4-3.6 1.4-1.4 3.6-1.4-3.6-3.6-1.4 3.6-1.4z'/%3E%3Ccircle cx='54' cy='26' r='1.6'/%3E%3Ccircle cx='106' cy='16' r='1.3'/%3E%3Ccircle cx='14' cy='60' r='1.4'/%3E%3Ccircle cx='82' cy='54' r='1.8'/%3E%3Ccircle cx='128' cy='74' r='1.3'/%3E%3Ccircle cx='56' cy='94' r='1.5'/%3E%3Ccircle cx='104' cy='124' r='1.6'/%3E%3Ccircle cx='38' cy='128' r='1.2'/%3E%3C/g%3E%3C/svg%3E");
-    -webkit-mask-size: 140px 140px;
-    mask-size: 140px 140px;
-    -webkit-mask-repeat: repeat;
-    mask-repeat: repeat;
+    /* Estrellas pequeñas distribuidas en bordes y esquinas (centro 100% vacío para el texto) */
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 250 250'%3E%3Cg fill='%23000'%3E%3Cpath d='M28 24l1.5 4.2 4.2 1.5-4.2 1.5-1.5 4.2-1.5-4.2-4.2-1.5 4.2-1.5z'/%3E%3Cpath d='M58 18l1.1 3 3 1.1-3 1.1-1.1 3-1.1-3-3-1.1 3-1.1z'/%3E%3Cpath d='M98 22l1.4 3.8 3.8 1.4-3.8 1.4-1.4 3.8-1.4-3.8-3.8-1.4 3.8-1.4z'/%3E%3Cpath d='M154 20l1.2 3.2 3.2 1.2-3.2 1.2-1.2 3.2-1.2-3.2-3.2-1.2 3.2-1.2z'/%3E%3Cpath d='M196 24l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z'/%3E%3Cpath d='M224 44l1.3 3.6 3.6 1.3-3.6 1.3-1.3 3.6-1.3-3.6-3.6-1.3 3.6-1.3z'/%3E%3Cpath d='M22 64l1.2 3.2 3.2 1.2-3.2 1.2-1.2 3.2-1.2-3.2-3.2-1.2 3.2-1.2z'/%3E%3Cpath d='M230 92l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z'/%3E%3Cpath d='M18 118l1.4 3.8 3.8 1.4-3.8 1.4-1.4 3.8-1.4-3.8-3.8-1.4 3.8-1.4z'/%3E%3Cpath d='M228 148l1.2 3.2 3.2 1.2-3.2 1.2-1.2 3.2-1.2-3.2-3.2-1.2 3.2-1.2z'/%3E%3Cpath d='M24 176l1.5 4.2 4.2 1.5-4.2 1.5-1.5 4.2-1.5-4.2-4.2-1.5 4.2-1.5z'/%3E%3Cpath d='M224 198l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z'/%3E%3Cpath d='M36 218l1.4 3.8 3.8 1.4-3.8 1.4-1.4 3.8-1.4-3.8-3.8-1.4 3.8-1.4z'/%3E%3Cpath d='M82 226l1.2 3.4 3.4 1.2-3.4 1.2-1.2 3.4-1.2-3.4-3.4-1.2 3.4-1.2z'/%3E%3Cpath d='M134 228l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z'/%3E%3Cpath d='M184 224l1.3 3.6 3.6 1.3-3.6 1.3-1.3 3.6-1.3-3.6-3.6-1.3 3.6-1.3z'/%3E%3Ccircle cx='42' cy='42' r='1.3'/%3E%3Ccircle cx='126' cy='16' r='1.2'/%3E%3Ccircle cx='176' cy='38' r='1.3'/%3E%3Ccircle cx='212' cy='68' r='1.1'/%3E%3Ccircle cx='34' cy='92' r='1.2'/%3E%3Ccircle cx='216' cy='124' r='1.3'/%3E%3Ccircle cx='30' cy='150' r='1.1'/%3E%3Ccircle cx='210' cy='174' r='1.2'/%3E%3Ccircle cx='58' cy='208' r='1.3'/%3E%3Ccircle cx='110' cy='232' r='1.1'/%3E%3Ccircle cx='162' cy='214' r='1.2'/%3E%3Ccircle cx='206' cy='216' r='1.3'/%3E%3C/g%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 250 250'%3E%3Cg fill='%23000'%3E%3Cpath d='M28 24l1.5 4.2 4.2 1.5-4.2 1.5-1.5 4.2-1.5-4.2-4.2-1.5 4.2-1.5z'/%3E%3Cpath d='M58 18l1.1 3 3 1.1-3 1.1-1.1 3-1.1-3-3-1.1 3-1.1z'/%3E%3Cpath d='M98 22l1.4 3.8 3.8 1.4-3.8 1.4-1.4 3.8-1.4-3.8-3.8-1.4 3.8-1.4z'/%3E%3Cpath d='M154 20l1.2 3.2 3.2 1.2-3.2 1.2-1.2 3.2-1.2-3.2-3.2-1.2 3.2-1.2z'/%3E%3Cpath d='M196 24l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z'/%3E%3Cpath d='M224 44l1.3 3.6 3.6 1.3-3.6 1.3-1.3 3.6-1.3-3.6-3.6-1.3 3.6-1.3z'/%3E%3Cpath d='M22 64l1.2 3.2 3.2 1.2-3.2 1.2-1.2 3.2-1.2-3.2-3.2-1.2 3.2-1.2z'/%3E%3Cpath d='M230 92l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z'/%3E%3Cpath d='M18 118l1.4 3.8 3.8 1.4-3.8 1.4-1.4 3.8-1.4-3.8-3.8-1.4 3.8-1.4z'/%3E%3Cpath d='M228 148l1.2 3.2 3.2 1.2-3.2 1.2-1.2 3.2-1.2-3.2-3.2-1.2 3.2-1.2z'/%3E%3Cpath d='M24 176l1.5 4.2 4.2 1.5-4.2 1.5-1.5 4.2-1.5-4.2-4.2-1.5 4.2-1.5z'/%3E%3Cpath d='M224 198l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z'/%3E%3Cpath d='M36 218l1.4 3.8 3.8 1.4-3.8 1.4-1.4 3.8-1.4-3.8-3.8-1.4 3.8-1.4z'/%3E%3Cpath d='M82 226l1.2 3.4 3.4 1.2-3.4 1.2-1.2 3.4-1.2-3.4-3.4-1.2 3.4-1.2z'/%3E%3Cpath d='M134 228l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z'/%3E%3Cpath d='M184 224l1.3 3.6 3.6 1.3-3.6 1.3-1.3 3.6-1.3-3.6-3.6-1.3 3.6-1.3z'/%3E%3Ccircle cx='42' cy='42' r='1.3'/%3E%3Ccircle cx='126' cy='16' r='1.2'/%3E%3Ccircle cx='176' cy='38' r='1.3'/%3E%3Ccircle cx='212' cy='68' r='1.1'/%3E%3Ccircle cx='34' cy='92' r='1.2'/%3E%3Ccircle cx='216' cy='124' r='1.3'/%3E%3Ccircle cx='30' cy='150' r='1.1'/%3E%3Ccircle cx='210' cy='174' r='1.2'/%3E%3Ccircle cx='58' cy='208' r='1.3'/%3E%3Ccircle cx='110' cy='232' r='1.1'/%3E%3Ccircle cx='162' cy='214' r='1.2'/%3E%3Ccircle cx='206' cy='216' r='1.3'/%3E%3C/g%3E%3C/svg%3E");
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
     -webkit-mask-position: 0 0;
     mask-position: 0 0;
     mix-blend-mode: screen;
-    filter: brightness(1.15) contrast(1.1);
+    filter: brightness(1.3) saturate(1.2);
     pointer-events: none;
 }
 
@@ -706,24 +706,32 @@ header > :not(.header-glitter-canvas) {
         display: block;
     }
 
-    /* Capa externa: únicamente máscara radial de foco siguiendo --fx y --my */
+    /* Capa externa: franja diagonal angosta de reflejo que sigue a --fx */
     .album-holo {
         z-index: 2;
         overflow: hidden;
         opacity: 0;
         background: transparent;
-        -webkit-mask-image: radial-gradient(
-            circle 120px at var(--fx) var(--my),
-            #000 0%,
-            rgba(0, 0, 0, 0.72) 45%,
-            transparent 100%
+        -webkit-mask-image: linear-gradient(
+            115deg,
+            transparent 30%,
+            #000 48%,
+            #000 52%,
+            transparent 70%
         );
-        mask-image: radial-gradient(
-            circle 120px at var(--fx) var(--my),
-            #000 0%,
-            rgba(0, 0, 0, 0.72) 45%,
-            transparent 100%
+        mask-image: linear-gradient(
+            115deg,
+            transparent 30%,
+            #000 48%,
+            #000 52%,
+            transparent 70%
         );
+        -webkit-mask-size: 240% 240%;
+        mask-size: 240% 240%;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: var(--fx) 50%;
+        mask-position: var(--fx) 50%;
         transition: opacity 0.35s ease;
     }
 
@@ -748,12 +756,7 @@ header > :not(.header-glitter-canvas) {
     }
 
     .album-card:not(.coming-soon):hover .album-holo {
-        opacity: 0.9;
-    }
-
-    /* Opacidad más sutil de las estrellas cuando la cara muestra la descripción */
-    .album-card:not(.coming-soon):hover .album-face:has(.album-stage-desc) .album-holo {
-        opacity: 0.52;
+        opacity: 0.95;
     }
 
     .album-card:not(.coming-soon):hover .album-holo-border {
@@ -761,7 +764,7 @@ header > :not(.header-glitter-canvas) {
     }
 }
 
-/* Brillo automático suave en dispositivos táctiles (sin hover) */
+/* Reflejo diagonal automático y sutil en dispositivos táctiles (sin hover) */
 @media (hover: none), (pointer: coarse) {
     .album-card:not(.coming-soon) .album-holo {
         display: block;
@@ -769,77 +772,64 @@ header > :not(.header-glitter-canvas) {
         overflow: hidden;
         contain: paint;
         background: transparent;
-        opacity: 0.42;
-        -webkit-mask-image: radial-gradient(
-            circle,
-            #000 0%,
-            rgba(0, 0, 0, 0.72) 22%,
-            transparent 44%
+        opacity: 0.45;
+        -webkit-mask-image: linear-gradient(
+            115deg,
+            transparent 30%,
+            #000 48%,
+            #000 52%,
+            transparent 70%
         );
-        mask-image: radial-gradient(
-            circle,
-            #000 0%,
-            rgba(0, 0, 0, 0.72) 22%,
-            transparent 44%
+        mask-image: linear-gradient(
+            115deg,
+            transparent 30%,
+            #000 48%,
+            #000 52%,
+            transparent 70%
         );
-        -webkit-mask-size: 260% 260%;
-        mask-size: 260% 260%;
+        -webkit-mask-size: 240% 240%;
+        mask-size: 240% 240%;
         -webkit-mask-repeat: no-repeat;
         mask-repeat: no-repeat;
-        -webkit-mask-position: 15% 20%;
-        mask-position: 15% 20%;
+        -webkit-mask-position: 0% 50%;
+        mask-position: 0% 50%;
         will-change: mask-position, -webkit-mask-position;
-        animation: holoTouchSweep 16s ease-in-out infinite;
+        animation: holoTouchSweep 14s ease-in-out infinite;
     }
 
     .album-card:not(.coming-soon) .album-holo-foil {
         will-change: background-position;
-        animation: holoTouchColor 16s ease-in-out infinite;
+        animation: holoTouchColor 14s ease-in-out infinite;
     }
 
     .album-card:nth-child(2) .album-holo,
     .album-card:nth-child(2) .album-holo-foil {
-        animation-delay: -5.3s;
+        animation-delay: -4.6s;
     }
 
     .album-card:nth-child(3) .album-holo,
     .album-card:nth-child(3) .album-holo-foil {
-        animation-delay: -10.6s;
-    }
-
-    .album-card:not(.coming-soon) .album-face:has(.album-stage-desc) .album-holo {
-        opacity: 0.28;
+        animation-delay: -9.3s;
     }
 }
 
 @keyframes holoTouchSweep {
     0%, 100% {
-        -webkit-mask-position: 15% 20%;
-        mask-position: 15% 20%;
-    }
-    25% {
-        -webkit-mask-position: 85% 25%;
-        mask-position: 85% 25%;
+        -webkit-mask-position: 0% 50%;
+        mask-position: 0% 50%;
     }
     50% {
-        -webkit-mask-position: 15% 80%;
-        mask-position: 15% 80%;
-    }
-    75% {
-        -webkit-mask-position: 85% 75%;
-        mask-position: 85% 75%;
+        -webkit-mask-position: 100% 50%;
+        mask-position: 100% 50%;
     }
 }
 
 @keyframes holoTouchColor {
     0%, 100% {
-        background-position: 0% 0%;
+        background-position: 0% 25%;
     }
-    33% {
-        background-position: 100% 45%;
-    }
-    66% {
-        background-position: 20% 100%;
+    50% {
+        background-position: 100% 75%;
     }
 }
 
