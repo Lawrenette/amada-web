@@ -50,6 +50,69 @@ footer {
     z-index: 1;
 }
 
+.scroll-progress-wrap {
+    --scroll-progress: 0;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 16px;
+    z-index: 9999;
+    pointer-events: none;
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.scroll-progress-wrap.is-active {
+    opacity: 1;
+}
+
+.scroll-progress-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: calc(100% - 22px);
+    height: 3px;
+    background: linear-gradient(90deg, #C3B4FF, #FFB4D8, #FFF0A6, #A6D8F0);
+    box-shadow: 0 0 10px rgba(255, 180, 216, 0.65), 0 0 4px rgba(166, 216, 240, 0.8);
+    transform-origin: left center;
+    transform: scaleX(var(--scroll-progress));
+    will-change: transform;
+}
+
+.scroll-progress-star {
+    position: absolute;
+    top: 1px;
+    left: calc(var(--scroll-progress) * (100% - 22px) + 7px);
+    width: 11px;
+    height: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.9)) drop-shadow(0 0 6px rgba(255, 180, 216, 0.8));
+    will-change: left;
+}
+
+.scroll-progress-star svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    animation: scrollStarPulse 2.8s ease-in-out infinite;
+}
+
+@keyframes scrollStarPulse {
+    0%, 100% {
+        transform: scale(0.9) rotate(0deg);
+        opacity: 0.82;
+    }
+    50% {
+        transform: scale(1.15) rotate(22deg);
+        opacity: 1;
+    }
+}
+
 .sparkle-canvas {
     position: fixed;
     inset: 0;
@@ -1445,7 +1508,8 @@ footer {
     .mini-avatar.is-popping,
     .avatar-bubble,
     .album-holo,
-    .album-holo-foil {
+    .album-holo-foil,
+    .scroll-progress-star svg {
         animation: none;
         transition: none;
     }

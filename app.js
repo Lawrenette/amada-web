@@ -866,3 +866,32 @@ albumCards.forEach((card) => {
     document.addEventListener("click", randomizeAvatar);
     resetAutoBubbleTimer();
 })();
+
+// 12. BARRA DE PROGRESO DE SCROLL LUMINOSA CON ESTRELLITA (--scroll-progress + rAF)
+(() => {
+    const progressWrap = document.getElementById("scroll-progress");
+    if (!progressWrap) return;
+
+    let ticking = false;
+
+    function updateScrollProgress() {
+        const scrollTop = window.scrollY;
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = maxScroll > 0 ? Math.min(1, Math.max(0, scrollTop / maxScroll)) : 0;
+
+        progressWrap.style.setProperty("--scroll-progress", progress.toFixed(4));
+        progressWrap.classList.toggle("is-active", scrollTop > 0);
+        ticking = false;
+    }
+
+    function requestUpdate() {
+        if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(updateScrollProgress);
+        }
+    }
+
+    updateScrollProgress();
+    window.addEventListener("scroll", requestUpdate, { passive: true });
+    window.addEventListener("resize", requestUpdate, { passive: true });
+})();
