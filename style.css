@@ -185,6 +185,7 @@ footer {
 body {
     margin: 0;
     padding: 0;
+    overflow-x: clip;
     background-color: var(--bg-fondo);
     color: var(--texto);
     font-family: 'Montserrat', sans-serif; /* Letra limpia para textos */
@@ -537,6 +538,8 @@ header > :not(.header-glitter-canvas) {
    4. SECCIÓN DISCOGRAFÍA (MOBILE-FIRST)
 ========================================= */
 #music {
+    position: relative;
+    overflow: visible;
     padding: 72px 20px;
     text-align: center;
 }
@@ -562,6 +565,8 @@ header > :not(.header-glitter-canvas) {
     --my: 50%;
     --holo-angle: 135deg;
 
+    position: relative;
+    z-index: 1;
     width: min(100%, 280px);
     aspect-ratio: 1;
     padding: 0;
@@ -573,6 +578,27 @@ header > :not(.header-glitter-canvas) {
     user-select: none;
     -webkit-user-select: none;
     transition: transform 0.4s ease;
+}
+
+.album-card.album-astera.is-selected .album-face {
+    box-shadow:
+        inset 0 1px 2px color-mix(in oklab, var(--color-astera) 55%, white 45%),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.55),
+        0 0 60px 10px rgba(177, 120, 210, 0.35);
+}
+
+.album-card.album-hush.is-selected .album-face {
+    box-shadow:
+        inset 0 1px 2px color-mix(in oklab, var(--color-hush) 55%, white 45%),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.55),
+        0 0 60px 10px rgba(255, 174, 225, 0.35);
+}
+
+.album-card.album-gravity.is-selected .album-face {
+    box-shadow:
+        inset 0 1px 2px color-mix(in oklab, var(--color-gravity) 55%, white 45%),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.55),
+        0 0 60px 10px rgba(166, 243, 254, 0.35);
 }
 
 .album-card-inner {
@@ -595,13 +621,16 @@ header > :not(.header-glitter-canvas) {
     align-items: center;
     border-radius: 14px;
     background-color: var(--bg-tarjetas);
-    border: 1.5px solid var(--album-color);
+    border: 2px solid var(--album-color);
     color: var(--album-color);
-    box-shadow: 0 10px 20px color-mix(in oklab, var(--album-color) 20%, transparent);
+    box-shadow:
+        inset 0 1px 2px color-mix(in oklab, var(--album-color) 50%, white 50%),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.55),
+        0 10px 20px color-mix(in oklab, var(--album-color) 20%, transparent);
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
     overflow: hidden;
-    transition: box-shadow 0.4s ease;
+    transition: box-shadow 0.3s ease-out;
 }
 
 /* Doble marco interior con líneas finas (en nombre y descripción, sin tapar la portada) */
@@ -751,8 +780,7 @@ header > :not(.header-glitter-canvas) {
     --album-color: var(--color-gravity);
 }
 
-.album-holo,
-.album-holo-border {
+.album-holo {
     display: none;
     position: absolute;
     inset: 0;
@@ -794,8 +822,7 @@ header > :not(.header-glitter-canvas) {
 
 /* Efecto holográfico interactivo con el mouse (escritorio) */
 @media (hover: hover) and (pointer: fine) {
-    .album-holo,
-    .album-holo-border {
+    .album-holo {
         display: block;
     }
 
@@ -828,32 +855,8 @@ header > :not(.header-glitter-canvas) {
         transition: opacity 0.35s ease;
     }
 
-    /* Borde iridiscente reactivo en tonos pastel */
-    .album-holo-border {
-        z-index: 4;
-        padding: 2px;
-        opacity: 0;
-        background: conic-gradient(
-            from var(--holo-angle) at var(--fx) var(--my),
-            #FFB4D8,
-            #A6D8F0,
-            #FFF0A6,
-            #C3B4FF,
-            #FFB4D8
-        );
-        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-        -webkit-mask-composite: xor;
-        mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-        mask-composite: exclude;
-        transition: opacity 0.35s ease;
-    }
-
     .album-card:not(.coming-soon):hover .album-holo {
         opacity: 0.95;
-    }
-
-    .album-card:not(.coming-soon):hover .album-holo-border {
-        opacity: 0.9;
     }
 }
 
@@ -933,7 +936,10 @@ header > :not(.header-glitter-canvas) {
     }
 
     .album-card:hover .album-face {
-        box-shadow: 0 12px 24px color-mix(in oklab, var(--album-color) 28%, transparent);
+        box-shadow:
+            inset 0 1px 2px color-mix(in oklab, var(--album-color) 55%, white 45%),
+            inset 0 -3px 6px rgba(0, 0, 0, 0.55),
+            0 14px 26px color-mix(in oklab, var(--album-color) 30%, transparent);
     }
 }
 

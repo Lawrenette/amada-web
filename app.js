@@ -112,8 +112,10 @@ if (heroVideo && btnHeroVideo) {
     });
 }
 
-// 5. GIRO 3D CONTINUO A LA IZQUIERDA (NOMBRE -> TEXTO -> PORTADA -> NOMBRE)
+// 5. GIRO 3D CONTINUO A LA IZQUIERDA (NOMBRE -> TEXTO -> PORTADA -> NOMBRE) + AURA POR TARJETA
 const albumCards = document.querySelectorAll(".album-card:not(.coming-soon)");
+const hasHoverPointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
 albumCards.forEach((card) => {
     const inner = card.querySelector(".album-card-inner");
     const front = card.querySelector(".album-front");
@@ -127,7 +129,8 @@ albumCards.forEach((card) => {
 
     card.addEventListener("click", () => {
         step += 1;
-        const nextStage = stages[step % stages.length];
+        const stageIdx = step % stages.length;
+        const nextStage = stages[stageIdx];
         const incomingFace = step % 2 === 0 ? front : back;
 
         // Oculta cualquier etapa previa en la cara entrante y coloca la siguiente
@@ -139,10 +142,16 @@ albumCards.forEach((card) => {
         incomingFace.insertBefore(nextStage, incomingFace.firstChild);
 
         inner.style.setProperty("--flip-deg", `${step * -180}deg`);
+
+        // Apaga el resplandor de las demás tarjetas y lo activa solo en la última clickeada si está abierta
+        albumCards.forEach((c) => c.classList.remove("is-selected"));
+        if (stageIdx !== 0) {
+            card.classList.add("is-selected");
+        }
     });
 
-    // Seguimiento del cursor solo para variables CSS en porcentaje (--mx, --my) sin alterar transform
-    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    // Seguimiento del cursor solo para variables CSS del foil (--mx, --my), sin mover el aura ambiental
+    if (hasHoverPointer) {
         card.addEventListener("pointermove", (e) => {
             if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
             const rect = card.getBoundingClientRect();
