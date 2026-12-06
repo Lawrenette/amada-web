@@ -123,15 +123,36 @@ albumCards.forEach((card) => {
         const incomingFace = step % 2 === 0 ? front : back;
 
         // Oculta cualquier etapa previa en la cara entrante y coloca la siguiente
-        Array.from(incomingFace.children).forEach((child) => {
+        Array.from(incomingFace.querySelectorAll(":scope > .album-stage")).forEach((child) => {
             child.hidden = true;
             card.appendChild(child);
         });
         nextStage.hidden = false;
-        incomingFace.appendChild(nextStage);
+        incomingFace.insertBefore(nextStage, incomingFace.firstChild);
 
         inner.style.setProperty("--flip-deg", `${step * -180}deg`);
     });
+
+    // Seguimiento del cursor solo para variables CSS en porcentaje (--mx, --my) sin alterar transform
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        card.addEventListener("pointermove", (e) => {
+            if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+            const rect = card.getBoundingClientRect();
+            const x = Math.min(100, Math.max(0, ((e.clientX - rect.left) / rect.width) * 100));
+            const y = Math.min(100, Math.max(0, ((e.clientY - rect.top) / rect.height) * 100));
+            const angle = Math.atan2(y - 50, x - 50) * (180 / Math.PI) + 135;
+
+            card.style.setProperty("--mx", `${x.toFixed(1)}%`);
+            card.style.setProperty("--my", `${y.toFixed(1)}%`);
+            card.style.setProperty("--holo-angle", `${angle.toFixed(1)}deg`);
+        });
+
+        card.addEventListener("pointerleave", () => {
+            card.style.setProperty("--mx", "50%");
+            card.style.setProperty("--my", "50%");
+            card.style.setProperty("--holo-angle", "135deg");
+        });
+    }
 });
 
 // 6. ESTELA DE ESTRELLAS BRILLANTES (BRILLANTINA) QUE SIGUE AL CURSOR

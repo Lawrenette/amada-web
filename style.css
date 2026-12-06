@@ -495,6 +495,9 @@ header > :not(.header-glitter-canvas) {
 
 .album-card {
     --album-color: #2a2a35;
+    --mx: 50%;
+    --my: 50%;
+    --holo-angle: 135deg;
 
     width: min(100%, 280px);
     aspect-ratio: 1;
@@ -566,16 +569,29 @@ header > :not(.header-glitter-canvas) {
     pointer-events: none;
 }
 
+.album-front {
+    --fx: var(--mx);
+}
+
 .album-back {
+    --fx: calc(100% - var(--mx));
     transform: rotateY(180deg);
 }
 
 .album-stage {
+    position: relative;
+    z-index: 1;
     width: 100%;
     height: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
+}
+
+/* El texto siempre queda por encima de las estrellas foil (z-index: 2) */
+.album-stage-title,
+.album-stage-desc {
+    z-index: 3;
 }
 
 .album-stage[hidden] {
@@ -594,6 +610,7 @@ header > :not(.header-glitter-canvas) {
     font-size: 1.85rem;
     font-weight: 400;
     letter-spacing: 2px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.92), 0 0 4px rgba(0, 0, 0, 0.85);
 }
 
 .album-desc {
@@ -607,6 +624,7 @@ header > :not(.header-glitter-canvas) {
     line-height: 1.65;
     color: var(--texto);
     text-align: center;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95), 0 0 4px rgba(0, 0, 0, 0.85);
 }
 
 .album-desc-name {
@@ -616,6 +634,7 @@ header > :not(.header-glitter-canvas) {
     font-weight: 400;
     letter-spacing: 1.5px;
     color: var(--album-color);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95), 0 0 4px rgba(0, 0, 0, 0.85);
 }
 
 .album-card:focus-visible {
@@ -637,6 +656,191 @@ header > :not(.header-glitter-canvas) {
 .album-card.album-gravity,
 .album-card:nth-child(3) {
     --album-color: var(--color-gravity);
+}
+
+.album-holo,
+.album-holo-border {
+    display: none;
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+/* Capa interna: recorte fijo de estrellas (mask) + fondo arcoíris pastel móvil (300%) */
+.album-holo-foil {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-image: linear-gradient(
+        125deg,
+        #FFB4D8 0%,
+        #A6D8F0 18%,
+        #FFF0A6 36%,
+        #C3B4FF 54%,
+        #FFB4D8 72%,
+        #A6D8F0 88%,
+        #FFF0A6 100%
+    );
+    background-size: 300% 300%;
+    background-position: var(--fx) var(--my);
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='%23000'%3E%3Cpath d='M22 14l2.4 6.6L31 23l-6.6 2.4L22 32l-2.4-6.6L13 23l6.6-2.4z'/%3E%3Cpath d='M78 18l1.6 4.4L84 24l-4.4 1.6L78 30l-1.6-4.4L72 24l4.4-1.6z'/%3E%3Cpath d='M118 38l3 8 8 3-8 3-3 8-3-8-8-3 8-3z'/%3E%3Cpath d='M48 56l2 5.5L55.5 63.5 50 65.5 48 71l-2-5.5-5.5-2 5.5-2z'/%3E%3Cpath d='M96 76l1.5 4L101.5 81.5 97.5 83 96 87l-1.5-4-4-1.5 4-1.5z'/%3E%3Cpath d='M24 98l2.6 7 7 2.6-7 2.6-2.6 7-2.6-7-7-2.6 7-2.6z'/%3E%3Cpath d='M74 112l2.2 5.8 5.8 2.2-5.8 2.2-2.2 5.8-2.2-5.8-5.8-2.2 5.8-2.2z'/%3E%3Cpath d='M122 106l1.4 3.6 3.6 1.4-3.6 1.4-1.4 3.6-1.4-3.6-3.6-1.4 3.6-1.4z'/%3E%3Ccircle cx='54' cy='26' r='1.6'/%3E%3Ccircle cx='106' cy='16' r='1.3'/%3E%3Ccircle cx='14' cy='60' r='1.4'/%3E%3Ccircle cx='82' cy='54' r='1.8'/%3E%3Ccircle cx='128' cy='74' r='1.3'/%3E%3Ccircle cx='56' cy='94' r='1.5'/%3E%3Ccircle cx='104' cy='124' r='1.6'/%3E%3Ccircle cx='38' cy='128' r='1.2'/%3E%3C/g%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='%23000'%3E%3Cpath d='M22 14l2.4 6.6L31 23l-6.6 2.4L22 32l-2.4-6.6L13 23l6.6-2.4z'/%3E%3Cpath d='M78 18l1.6 4.4L84 24l-4.4 1.6L78 30l-1.6-4.4L72 24l4.4-1.6z'/%3E%3Cpath d='M118 38l3 8 8 3-8 3-3 8-3-8-8-3 8-3z'/%3E%3Cpath d='M48 56l2 5.5L55.5 63.5 50 65.5 48 71l-2-5.5-5.5-2 5.5-2z'/%3E%3Cpath d='M96 76l1.5 4L101.5 81.5 97.5 83 96 87l-1.5-4-4-1.5 4-1.5z'/%3E%3Cpath d='M24 98l2.6 7 7 2.6-7 2.6-2.6 7-2.6-7-7-2.6 7-2.6z'/%3E%3Cpath d='M74 112l2.2 5.8 5.8 2.2-5.8 2.2-2.2 5.8-2.2-5.8-5.8-2.2 5.8-2.2z'/%3E%3Cpath d='M122 106l1.4 3.6 3.6 1.4-3.6 1.4-1.4 3.6-1.4-3.6-3.6-1.4 3.6-1.4z'/%3E%3Ccircle cx='54' cy='26' r='1.6'/%3E%3Ccircle cx='106' cy='16' r='1.3'/%3E%3Ccircle cx='14' cy='60' r='1.4'/%3E%3Ccircle cx='82' cy='54' r='1.8'/%3E%3Ccircle cx='128' cy='74' r='1.3'/%3E%3Ccircle cx='56' cy='94' r='1.5'/%3E%3Ccircle cx='104' cy='124' r='1.6'/%3E%3Ccircle cx='38' cy='128' r='1.2'/%3E%3C/g%3E%3C/svg%3E");
+    -webkit-mask-size: 140px 140px;
+    mask-size: 140px 140px;
+    -webkit-mask-repeat: repeat;
+    mask-repeat: repeat;
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+    mix-blend-mode: screen;
+    filter: brightness(1.15) contrast(1.1);
+    pointer-events: none;
+}
+
+/* Efecto holográfico interactivo con el mouse (escritorio) */
+@media (hover: hover) and (pointer: fine) {
+    .album-holo,
+    .album-holo-border {
+        display: block;
+    }
+
+    /* Capa externa: únicamente máscara radial de foco siguiendo --fx y --my */
+    .album-holo {
+        z-index: 2;
+        overflow: hidden;
+        opacity: 0;
+        background: transparent;
+        -webkit-mask-image: radial-gradient(
+            circle 120px at var(--fx) var(--my),
+            #000 0%,
+            rgba(0, 0, 0, 0.72) 45%,
+            transparent 100%
+        );
+        mask-image: radial-gradient(
+            circle 120px at var(--fx) var(--my),
+            #000 0%,
+            rgba(0, 0, 0, 0.72) 45%,
+            transparent 100%
+        );
+        transition: opacity 0.35s ease;
+    }
+
+    /* Borde iridiscente reactivo en tonos pastel */
+    .album-holo-border {
+        z-index: 4;
+        padding: 2px;
+        opacity: 0;
+        background: conic-gradient(
+            from var(--holo-angle) at var(--fx) var(--my),
+            #FFB4D8,
+            #A6D8F0,
+            #FFF0A6,
+            #C3B4FF,
+            #FFB4D8
+        );
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        mask-composite: exclude;
+        transition: opacity 0.35s ease;
+    }
+
+    .album-card:not(.coming-soon):hover .album-holo {
+        opacity: 0.9;
+    }
+
+    /* Opacidad más sutil de las estrellas cuando la cara muestra la descripción */
+    .album-card:not(.coming-soon):hover .album-face:has(.album-stage-desc) .album-holo {
+        opacity: 0.52;
+    }
+
+    .album-card:not(.coming-soon):hover .album-holo-border {
+        opacity: 0.9;
+    }
+}
+
+/* Brillo automático suave en dispositivos táctiles (sin hover) */
+@media (hover: none), (pointer: coarse) {
+    .album-card:not(.coming-soon) .album-holo {
+        display: block;
+        z-index: 2;
+        overflow: hidden;
+        contain: paint;
+        background: transparent;
+        opacity: 0.42;
+        -webkit-mask-image: radial-gradient(
+            circle,
+            #000 0%,
+            rgba(0, 0, 0, 0.72) 22%,
+            transparent 44%
+        );
+        mask-image: radial-gradient(
+            circle,
+            #000 0%,
+            rgba(0, 0, 0, 0.72) 22%,
+            transparent 44%
+        );
+        -webkit-mask-size: 260% 260%;
+        mask-size: 260% 260%;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: 15% 20%;
+        mask-position: 15% 20%;
+        will-change: mask-position, -webkit-mask-position;
+        animation: holoTouchSweep 16s ease-in-out infinite;
+    }
+
+    .album-card:not(.coming-soon) .album-holo-foil {
+        will-change: background-position;
+        animation: holoTouchColor 16s ease-in-out infinite;
+    }
+
+    .album-card:nth-child(2) .album-holo,
+    .album-card:nth-child(2) .album-holo-foil {
+        animation-delay: -5.3s;
+    }
+
+    .album-card:nth-child(3) .album-holo,
+    .album-card:nth-child(3) .album-holo-foil {
+        animation-delay: -10.6s;
+    }
+
+    .album-card:not(.coming-soon) .album-face:has(.album-stage-desc) .album-holo {
+        opacity: 0.28;
+    }
+}
+
+@keyframes holoTouchSweep {
+    0%, 100% {
+        -webkit-mask-position: 15% 20%;
+        mask-position: 15% 20%;
+    }
+    25% {
+        -webkit-mask-position: 85% 25%;
+        mask-position: 85% 25%;
+    }
+    50% {
+        -webkit-mask-position: 15% 80%;
+        mask-position: 15% 80%;
+    }
+    75% {
+        -webkit-mask-position: 85% 75%;
+        mask-position: 85% 75%;
+    }
+}
+
+@keyframes holoTouchColor {
+    0%, 100% {
+        background-position: 0% 0%;
+    }
+    33% {
+        background-position: 100% 45%;
+    }
+    66% {
+        background-position: 20% 100%;
+    }
 }
 
 /* Elevación suave al interactuar en dispositivos con puntero fino */
@@ -1219,7 +1423,9 @@ footer {
 
     .mini-avatar,
     .mini-avatar.is-popping,
-    .avatar-bubble {
+    .avatar-bubble,
+    .album-holo,
+    .album-holo-foil {
         animation: none;
         transition: none;
     }
