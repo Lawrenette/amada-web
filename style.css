@@ -362,8 +362,7 @@ header.is-scrolled .header-cloud-fill {
 }
 
 .menu a {
-    display: inline-flex;
-    align-items: center;
+    display: inline-block;
     padding: 4px 7px;
     border-radius: 999px;
     font-family: 'NTR', 'Montserrat', sans-serif;
