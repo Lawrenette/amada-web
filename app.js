@@ -74,9 +74,14 @@ function cambiarIdioma(idioma) {
     }
 }
 
-// 4. ESCUCHAR LOS CLICS EN LOS BOTONES
-btnEs.addEventListener("click", () => cambiarIdioma("es"));
-btnEn.addEventListener("click", () => cambiarIdioma("en"));
+// 4. ESCUCHAR LOS CLICS EN EL BOTÓN DE IDIOMA (alterna ES <-> EN al tocar cualquier parte)
+const langSwitch = document.querySelector(".lang-switch");
+if (langSwitch) {
+    langSwitch.addEventListener("click", () => {
+        const isEn = btnEn.classList.contains("active");
+        cambiarIdioma(isEn ? "es" : "en");
+    });
+}
 aplicarFuenteTilde();
 
 // Pausar / reanudar video de fondo (mostrando amada-fondo.jpg al pausar)
@@ -823,8 +828,7 @@ albumCards.forEach((card) => {
         }
     }
 
-    if (btnEs) btnEs.addEventListener("click", refreshBubbleLang);
-    if (btnEn) btnEn.addEventListener("click", refreshBubbleLang);
+    if (langSwitch) langSwitch.addEventListener("click", refreshBubbleLang);
 
     function applyAvatar(hairIdx, mouthIdx) {
         baseImg.src = hairs[hairIdx];
@@ -876,31 +880,148 @@ albumCards.forEach((card) => {
     resetAutoBubbleTimer();
 })();
 
-// 12. BARRA DE PROGRESO DE SCROLL LUMINOSA CON ESTRELLITA (--scroll-progress + rAF)
+// 12. BARRA DE PROGRESO DE SCROLL LUMINOSA CON ESTRELLITA + HEADER TRANSLÚCIDO + BURBUJA DESLIZANTE (SCROLLSPY)
 (() => {
     const progressWrap = document.getElementById("scroll-progress");
-    if (!progressWrap) return;
+    const headerEl = document.querySelector("header");
+    const mainNav = document.querySelector(".main-nav");
+    const navPill = document.getElementById("nav-pill");
+    const navLinks = Array.from(document.querySelectorAll(".menu a[href^='#']"));
+    const trackedSections = navLinks
+        .map((link) => ({
+            link,
+            section: document.querySelector(link.getAttribute("href"))
+        }))
+        .filter((item) => item.section);
 
+    let activeLink = null;
+    let clickLockTimer = null;
+    let isClickLocked = false;
     let ticking = false;
 
-    function updateScrollProgress() {
-        const scrollTop = window.scrollY;
-        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-        const progress = maxScroll > 0 ? Math.min(1, Math.max(0, scrollTop / maxScroll)) : 0;
+    function movePillTo(link) {
+        activeLink = link;
+        navLinks.forEach((a) => a.classList.toggle("is-active", a === link));
 
-        progressWrap.style.setProperty("--scroll-progress", progress.toFixed(4));
-        progressWrap.classList.toggle("is-active", scrollTop > 0);
+        if (!navPill || !mainNav) return;
+        if (!link) {
+            navPill.classList.remove("is-visible");
+            return;
+        }
+
+        const navRect = mainNav.getBoundingClientRect();
+        const linkRect = link.getBoundingClientRect();
+        const offsetX = linkRect.left - navRect.left;
+
+        navPill.style.width = `${linkRect.width.toFixed(1)}px`;
+        navPill.style.transform = `translateX(${offsetX.toFixed(1)}px)`;
+        navPill.classList.add("is-visible");
+    }
+
+    function detectActiveSection() {
+        if (trackedSections.length === 0) return null;
+
+        const scrollTop = window.scrollY;
+        const focalY = scrollTop + window.innerHeight * 0.35;
+        const firstTop = trackedSections[0].section.offsetTop;
+
+        // En la portada (Hero), antes de llegar a la primera sección, ocultar la burbuja
+        if (focalY < firstTop) {
+            return null;
+        }
+
+        // Si el usuario llegó al final de la página, resaltar la última sección
+        if (scrollTop + window.innerHeight >= document.documentElement.scrollHeight - 24) {
+            return trackedSections[trackedSections.length - 1].link;
+        }
+
+        let current = trackedSections[0].link;
+        for (let i = 0; i < trackedSections.length; i++) {
+            if (trackedSections[i].section.offsetTop <= focalY) {
+                current = trackedSections[i].link;
+            }
+        }
+        return current;
+    }
+
+    function updateOnScroll() {
+        const scrollTop = window.scrollY;
+        if (progressWrap) {
+            const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = maxScroll > 0 ? Math.min(1, Math.max(0, scrollTop / maxScroll)) : 0;
+            progressWrap.style.setProperty("--scroll-progress", progress.toFixed(4));
+            progressWrap.classList.toggle("is-active", scrollTop > 0);
+        }
+
+        if (headerEl) {
+            headerEl.classList.toggle("is-scrolled", scrollTop > 12);
+        }
+
+        if (!isClickLocked) {
+            const detected = detectActiveSection();
+            if (detected !== activeLink) {
+                movePillTo(detected);
+            }
+        }
+
         ticking = false;
     }
 
     function requestUpdate() {
         if (!ticking) {
             ticking = true;
-            requestAnimationFrame(updateScrollProgress);
+            requestAnimationFrame(updateOnScroll);
         }
     }
 
-    updateScrollProgress();
+    // Al hacer clic en un enlace del menú, deslizar la burbuja de inmediato
+    navLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+            isClickLocked = true;
+            movePillTo(link);
+            clearTimeout(clickLockTimer);
+            clickLockTimer = setTimeout(() => {
+                isClickLocked = false;
+                requestUpdate();
+            }, 700);
+        });
+    });
+
+    // Al hacer clic en el logo (ir al Hero), ocultar la burbuja
+    const logoLinks = document.querySelectorAll(".logo, .footer-logo");
+    logoLinks.forEach((logo) => {
+        logo.addEventListener("click", () => {
+            isClickLocked = true;
+            movePillTo(null);
+            clearTimeout(clickLockTimer);
+            clickLockTimer = setTimeout(() => {
+                isClickLocked = false;
+                requestUpdate();
+            }, 700);
+        });
+    });
+
+    // Recalcular posición y ancho al redimensionar o cambiar de idioma (ES / EN)
+    function recalcPill() {
+        if (activeLink) {
+            movePillTo(activeLink);
+        }
+    }
+
+    if (langSwitch) {
+        langSwitch.addEventListener("click", () => {
+            requestAnimationFrame(recalcPill);
+        });
+    }
+
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(recalcPill);
+    }
+
+    updateOnScroll();
     window.addEventListener("scroll", requestUpdate, { passive: true });
-    window.addEventListener("resize", requestUpdate, { passive: true });
+    window.addEventListener("resize", () => {
+        requestUpdate();
+        recalcPill();
+    }, { passive: true });
 })();

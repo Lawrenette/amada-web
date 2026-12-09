@@ -36,7 +36,8 @@
     </a>
     
     <!-- 2. Menú al centro -->
-    <nav>
+    <nav class="main-nav">
+        <div class="nav-pill" id="nav-pill" aria-hidden="true"></div>
         <ul class="menu">
             <li><a href="#listen" data-tr="nav_escucha">Escucha aquí</a></li>
             <li><a href="#music" data-tr="nav_disco">Discografía</a></li>
@@ -48,6 +49,36 @@
     <div class="lang-switch">
         <span class="active" id="btn-es">ES</span> / <span class="inactive" id="btn-en">EN</span>
     </div>
+
+    <!-- Borde inferior ondeado suave (5 ondas en móvil) -->
+    <svg class="header-cloud-edge header-cloud-mobile" viewBox="0 0 500 34" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+            <linearGradient id="plushEdgeGradMob" x1="0%" y1="0%" x2="100%" y2="0%" spreadMethod="reflect">
+                <stop offset="0%" stop-color="#b178d2"/>
+                <stop offset="50%" stop-color="#ffaee1"/>
+                <stop offset="100%" stop-color="#a6f3fe"/>
+                <animate attributeName="x1" values="0%;100%;0%" dur="12s" repeatCount="indefinite"/>
+                <animate attributeName="x2" values="100%;200%;100%" dur="12s" repeatCount="indefinite"/>
+            </linearGradient>
+        </defs>
+        <path class="header-cloud-fill" d="M0 0 H500 V7 C475 28 425 28 400 7 C375 28 325 28 300 7 C275 28 225 28 200 7 C175 28 125 28 100 7 C75 28 25 28 0 7 Z"/>
+        <path class="header-cloud-stroke" d="M0 7 C25 28 75 28 100 7 C125 28 175 28 200 7 C225 28 275 28 300 7 C325 28 375 28 400 7 C425 28 475 28 500 7" fill="none" stroke="url(#plushEdgeGradMob)" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+
+    <!-- Borde inferior ondeado suave (12 ondas en escritorio) -->
+    <svg class="header-cloud-edge header-cloud-desktop" viewBox="0 0 1200 34" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+            <linearGradient id="plushEdgeGrad" x1="0%" y1="0%" x2="100%" y2="0%" spreadMethod="reflect">
+                <stop offset="0%" stop-color="#b178d2"/>
+                <stop offset="50%" stop-color="#ffaee1"/>
+                <stop offset="100%" stop-color="#a6f3fe"/>
+                <animate attributeName="x1" values="0%;100%;0%" dur="12s" repeatCount="indefinite"/>
+                <animate attributeName="x2" values="100%;200%;100%" dur="12s" repeatCount="indefinite"/>
+            </linearGradient>
+        </defs>
+        <path class="header-cloud-fill" d="M0 0 H1200 V7 C1175 28 1125 28 1100 7 C1075 28 1025 28 1000 7 C975 28 925 28 900 7 C875 28 825 28 800 7 C775 28 725 28 700 7 C675 28 625 28 600 7 C575 28 525 28 500 7 C475 28 425 28 400 7 C375 28 325 28 300 7 C275 28 225 28 200 7 C175 28 125 28 100 7 C75 28 25 28 0 7 Z"/>
+        <path class="header-cloud-stroke" d="M0 7 C25 28 75 28 100 7 C125 28 175 28 200 7 C225 28 275 28 300 7 C325 28 375 28 400 7 C425 28 475 28 500 7 C525 28 575 28 600 7 C625 28 675 28 700 7 C725 28 775 28 800 7 C825 28 875 28 900 7 C925 28 975 28 1000 7 C1025 28 1075 28 1100 7 C1125 28 1175 28 1200 7" fill="none" stroke="url(#plushEdgeGrad)" stroke-width="2" stroke-linecap="round"/>
+    </svg>
 </header>
 
 <!-- SECCIÓN PRINCIPAL (HERO) -->
