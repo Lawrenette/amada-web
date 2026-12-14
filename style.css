@@ -209,7 +209,7 @@ h1, h2, h3, .logo {
    2. BARRA DE NAVEGACIÓN (MOBILE-FIRST)
 ========================================= */
 header {
-    background-color: rgba(10, 10, 14, 0.9);
+    background-color: var(--bg-fondo);
     padding: 10px 8px;
     position: fixed;
     width: 100%;
@@ -220,13 +220,6 @@ header {
     align-items: center;
     gap: 8px;
     z-index: 100;
-    transition: background-color 0.35s ease, backdrop-filter 0.35s ease;
-}
-
-header.is-scrolled {
-    background-color: rgba(10, 10, 14, 0.72);
-    backdrop-filter: blur(12px) saturate(140%);
-    -webkit-backdrop-filter: blur(12px) saturate(140%);
 }
 
 .header-glitter-canvas {
@@ -243,11 +236,11 @@ header > :not(.header-glitter-canvas):not(.header-cloud-edge) {
     z-index: 1;
 }
 
-/* Borde inferior ondeado suave tipo nube (sin pixelado) */
+/* Borde inferior ondeado suave tipo nube con unión sin costuras */
 .header-cloud-edge {
     position: absolute;
     left: 0;
-    top: 100%;
+    top: calc(100% - 1px);
     width: 100%;
     height: 18px;
     display: block;
@@ -256,12 +249,7 @@ header > :not(.header-glitter-canvas):not(.header-cloud-edge) {
 }
 
 .header-cloud-fill {
-    fill: rgba(10, 10, 14, 0.9);
-    transition: fill 0.35s ease;
-}
-
-header.is-scrolled .header-cloud-fill {
-    fill: rgba(10, 10, 14, 0.72);
+    fill: var(--bg-fondo);
 }
 
 .header-cloud-desktop {
