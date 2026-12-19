@@ -43,6 +43,7 @@ const traducciones = {
 // 2. SELECCIONAR ELEMENTOS
 const btnEs = document.getElementById("btn-es");
 const btnEn = document.getElementById("btn-en");
+const langSwitch = document.querySelector(".lang-switch");
 const elementosATraducir = document.querySelectorAll("[data-tr]");
 
 // 3. FUNCIÓN PARA CAMBIAR IDIOMA
@@ -60,22 +61,31 @@ function cambiarIdioma(idioma) {
     });
     aplicarFuenteTilde();
 
-    // Cambiar el estilo de los botones
+    // Cambiar el estilo del interruptor deslizante y el tooltip
     if (idioma === "en") {
         btnEn.classList.add("active");
         btnEn.classList.remove("inactive");
         btnEs.classList.add("inactive");
         btnEs.classList.remove("active");
+        if (langSwitch) {
+            langSwitch.classList.add("is-en");
+            langSwitch.setAttribute("data-tooltip", "Cambiar a Español");
+            langSwitch.setAttribute("aria-label", "Cambiar a Español");
+        }
     } else {
         btnEs.classList.add("active");
         btnEs.classList.remove("inactive");
         btnEn.classList.add("inactive");
         btnEn.classList.remove("active");
+        if (langSwitch) {
+            langSwitch.classList.remove("is-en");
+            langSwitch.setAttribute("data-tooltip", "Switch to English");
+            langSwitch.setAttribute("aria-label", "Switch to English");
+        }
     }
 }
 
 // 4. ESCUCHAR LOS CLICS EN EL BOTÓN DE IDIOMA (alterna ES <-> EN al tocar cualquier parte)
-const langSwitch = document.querySelector(".lang-switch");
 if (langSwitch) {
     langSwitch.addEventListener("click", () => {
         const isEn = btnEn.classList.contains("active");
