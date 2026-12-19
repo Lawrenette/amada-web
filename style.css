@@ -311,7 +311,8 @@ header > :not(.header-glass-bg):not(.header-glitter-canvas):not(.header-cloud-ed
     letter-spacing: 3px;
     color: var(--color-logo);
     text-decoration: none;
-    text-shadow: 0 0 6px rgba(255, 255, 255, 0.35), 0 0 10px rgba(255, 174, 225, 0.35);
+    -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.9);
+    paint-order: stroke fill;
     flex-shrink: 0;
 }
 
@@ -325,7 +326,6 @@ header > :not(.header-glass-bg):not(.header-glitter-canvas):not(.header-cloud-ed
     height: 22px;
     object-fit: contain;
     flex-shrink: 0;
-    filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.35)) drop-shadow(0 0 8px rgba(255, 174, 225, 0.35));
 }
 
 .logo-text {
