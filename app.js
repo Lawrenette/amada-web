@@ -16,7 +16,9 @@ const traducciones = {
         card_gravity: "<strong class=\"album-desc-name\">✦ Gravity ✦</strong><span>El aterrizaje en el mundo real; una mirada madura y segura frente a la belleza y crueldad de la vida.</span>",
         listen_titulo: "Escucha aquí",
         lore_titulo: "El Universo de AMADA",
-        lore_p1: "AMADA es una artista virtual y cantante de IA creada como un proyecto musical narrativo. Une una estética femenina, juvenil, soñadora y ligeramente inquietante con un sonido dark-pop y dream-pop de melodías pegadizas, ritmos marcados, vocales expresivas y producción pop moderna, manteniendo una identidad reconocible en cada era.",
+        lore_p1: "AMADA es una artista virtual nacida como un proyecto musical de narrativa continua.<br>Cada álbum es un capítulo que sigue la historia del anterior.",
+        lore_p2: "Su universo mezcla una estética femenina, juvenil, soñadora y ligeramente inquietante con un sonido dark\u2011pop y dream\u2011pop.",
+        lore_p3: "Melodías pegadizas, ritmos marcados, vocales expresivas y producción pop moderna, manteniendo una identidad reconocible en cada era.",
         footer_copy: "© 2026 AMADA. Todos los derechos reservados."
     },
     en: {
@@ -35,7 +37,9 @@ const traducciones = {
         card_gravity: "<strong class=\"album-desc-name\">✦ Gravity ✦</strong><span>The landing in the real world; a mature, confident gaze facing life's beauty and cruelty.</span>",
         listen_titulo: "Listen here",
         lore_titulo: "AMADA's Universe",
-        lore_p1: "AMADA is a virtual artist and AI singer created as a narrative music project. She blends a feminine, youthful, dreamy, and slightly eerie aesthetic with a dark-pop and dream-pop sound of catchy melodies, punchy rhythms, expressive vocals, and modern pop production, maintaining a recognizable identity in every era.",
+        lore_p1: "AMADA is a virtual artist born as a musical project with a continuous narrative.<br>Each album is a chapter that continues the story of the previous one.",
+        lore_p2: "Her universe blends a feminine, youthful, dreamy, and slightly eerie aesthetic with a dark\u2011pop and dream\u2011pop sound.",
+        lore_p3: "Catchy melodies, punchy rhythms, expressive vocals, and modern pop production, maintaining a recognizable identity in every era.",
         footer_copy: "© 2026 AMADA. All rights reserved."
     }
 };
@@ -767,8 +771,8 @@ albumCards.forEach((card) => {
             en: "Every picture tells a story... ♪"
         },
         {
-            es: "La-la-lie... ♪",
-            en: "La-la-lie... ♪"
+            es: "La\u2011la\u2011lie... ♪",
+            en: "La\u2011la\u2011lie... ♪"
         },
         {
             es: "Shhh...",
