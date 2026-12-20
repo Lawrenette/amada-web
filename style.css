@@ -645,7 +645,7 @@ header > :not(.header-glass-bg):not(.header-glitter-canvas):not(.header-cloud-ed
 
 .hero-video-control {
     position: absolute;
-    top: 84px;
+    top: 112px;
     left: 16px;
     z-index: 3;
     display: inline-flex;
