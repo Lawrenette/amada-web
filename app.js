@@ -926,9 +926,11 @@ albumCards.forEach((card) => {
         const navRect = mainNav.getBoundingClientRect();
         const linkRect = link.getBoundingClientRect();
         const offsetX = linkRect.left - navRect.left;
+        const offsetY = linkRect.top - navRect.top;
 
         navPill.style.width = `${linkRect.width.toFixed(1)}px`;
-        navPill.style.transform = `translateX(${offsetX.toFixed(1)}px)`;
+        navPill.style.height = `${linkRect.height.toFixed(1)}px`;
+        navPill.style.transform = `translate3d(${offsetX.toFixed(1)}px, ${offsetY.toFixed(1)}px, 0)`;
         navPill.classList.add("is-visible");
     }
 
