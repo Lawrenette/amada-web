@@ -1946,7 +1946,7 @@ footer {
 
     .menu a {
         padding: 5px 14px;
-        font-size: 16px;
+        font-size: 17px;
         letter-spacing: 1.2px;
     }
 
@@ -1956,7 +1956,7 @@ footer {
 
     .lang-option {
         padding: 4px 10px;
-        font-size: 11.5px;
+        font-size: 12.5px;
         letter-spacing: 1px;
     }
 
@@ -1994,8 +1994,28 @@ footer {
         left: 50px;
     }
 
+    .hero-desc {
+        font-size: clamp(0.85rem, 0.76rem + 0.35vw, 0.985rem);
+    }
+
     #music {
         padding: 100px 50px;
+    }
+
+    .music-hint {
+        font-size: 14px;
+    }
+
+    .album-chapter {
+        font-size: 11px;
+    }
+
+    .album-tracks {
+        font-size: 12.5px;
+    }
+
+    .album-desc {
+        font-size: 14.5px;
     }
 
     #listen {
@@ -2004,7 +2024,7 @@ footer {
 
     .listen-grid {
         gap: 16px;
-        max-width: 1060px;
+        max-width: 1100px;
     }
 
     .social-subblock {
@@ -2012,17 +2032,17 @@ footer {
     }
 
     .social-grid {
-        grid-template-columns: repeat(2, minmax(0, 200px));
+        grid-template-columns: repeat(2, minmax(0, 208px));
         justify-content: center;
         gap: 16px;
-        max-width: 1060px;
+        max-width: 1100px;
     }
 
     .listen-link {
-        padding: 14px 14px 14px 20px;
+        padding: 14px 12px 14px 18px;
         gap: 10px;
-        font-size: 13px;
-        letter-spacing: 0.5px;
+        font-size: 14px;
+        letter-spacing: 0.35px;
     }
 
     .album-container {
@@ -2060,12 +2080,16 @@ footer {
         text-align: center;
     }
 
+    .footer-bottom {
+        font-size: 12px;
+    }
+
     .avatar-bubble {
         right: 24px;
         bottom: 168px;
         max-width: 265px;
         padding: 11px 16px;
-        font-size: 12.5px;
+        font-size: 13.5px;
     }
 
     .avatar-bubble::after {
@@ -2086,12 +2110,12 @@ footer {
     }
 }
 
-@media (min-width: 900px) and (max-width: 1080px) {
+@media (min-width: 900px) and (max-width: 1120px) {
     .listen-link {
-        padding: 13px 10px 13px 14px;
-        gap: 8px;
-        font-size: 12px;
-        letter-spacing: 0.35px;
+        padding: 13px 8px 13px 12px;
+        gap: 7px;
+        font-size: 13px;
+        letter-spacing: 0.2px;
     }
 }
 
