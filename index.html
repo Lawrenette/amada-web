@@ -25,6 +25,11 @@
 
     <link rel="icon" type="image/png" href="image/Amada_Logo.png">
     <link rel="apple-touch-icon" href="image/Amada_Logo.png">
+
+    <!-- Precarga de portadas de álbumes -->
+    <link rel="preload" as="image" href="image/1_Portada_Astera.webp">
+    <link rel="preload" as="image" href="image/2_Portada_Hush.webp">
+    <link rel="preload" as="image" href="image/3_Portada_Gravity.webp">
     
     <!-- Fuentes de Google -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -49,21 +54,21 @@
           "@type": "MusicAlbum",
           "name": "Astera",
           "numTracks": 12,
-          "image": "https://amadamusic.com/image/1_Portada_Astera.png",
+          "image": "https://amadamusic.com/image/1_Portada_Astera.webp",
           "description": "Un escape mágico y fantástico lejos de la realidad."
         },
         {
           "@type": "MusicAlbum",
           "name": "Hush",
           "numTracks": 12,
-          "image": "https://amadamusic.com/image/2_Portada_Hush.png",
+          "image": "https://amadamusic.com/image/2_Portada_Hush.webp",
           "description": "Un espacio oscuro y metafórico que explora el trauma, la soledad y las heridas ocultas."
         },
         {
           "@type": "MusicAlbum",
           "name": "Gravity",
           "numTracks": 12,
-          "image": "https://amadamusic.com/image/3_Portada_Gravity.png",
+          "image": "https://amadamusic.com/image/3_Portada_Gravity.webp",
           "description": "El aterrizaje en el mundo real; una mirada madura y segura frente a la belleza y crueldad de la vida."
         }
       ],
@@ -233,6 +238,14 @@
         <a href="https://audiomack.com/amadamoondreamer" target="_blank" rel="noopener noreferrer" class="listen-link"><img src="image/logos/Audiomack.png" alt="" class="listen-icon" width="30" height="30" loading="lazy" decoding="async"><span>Audiomack</span></a>
         <a href="https://www.shazam.com/artist/amada/6802214331" target="_blank" rel="noopener noreferrer" class="listen-link"><img src="image/logos/Shazam.png" alt="" class="listen-icon" width="30" height="30" loading="lazy" decoding="async"><span>Shazam</span></a>
     </div>
+
+    <div class="social-subblock">
+        <h3 class="social-subtitle" data-tr="social_titulo">Redes sociales</h3>
+        <div class="social-grid">
+            <a href="https://www.instagram.com/amadamoondreamer" target="_blank" rel="noopener noreferrer" class="listen-link"><img src="image/logos/instagram.png" alt="" class="listen-icon" width="30" height="30" loading="lazy" decoding="async"><span>Instagram</span></a>
+            <a href="https://www.tiktok.com/@amadamoondreamer" target="_blank" rel="noopener noreferrer" class="listen-link"><img src="image/logos/TikTok.png" alt="" class="listen-icon" width="30" height="30" loading="lazy" decoding="async"><span>TikTok</span></a>
+        </div>
+    </div>
 </section>
 
 <!-- SECCIÓN DE DISCOGRAFÍA -->
@@ -258,7 +271,7 @@
                 </span>
             </span>
             <span class="album-stage album-stage-cover" hidden>
-                <img src="image/1_Portada_Astera.png" alt="Portada del álbum Astera de AMADA" class="album-cover" loading="lazy" decoding="async">
+                <img src="image/1_Portada_Astera.webp" alt="Portada del álbum Astera de AMADA" class="album-cover" loading="eager" decoding="sync">
             </span>
         </button>
         <button type="button" class="album-card album-hush" aria-label="Hush">
@@ -279,7 +292,7 @@
                 </span>
             </span>
             <span class="album-stage album-stage-cover" hidden>
-                <img src="image/2_Portada_Hush.png" alt="Portada del álbum Hush de AMADA" class="album-cover" loading="lazy" decoding="async">
+                <img src="image/2_Portada_Hush.webp" alt="Portada del álbum Hush de AMADA" class="album-cover" loading="eager" decoding="sync">
             </span>
         </button>
         <button type="button" class="album-card album-gravity" aria-label="Gravity">
@@ -300,7 +313,7 @@
                 </span>
             </span>
             <span class="album-stage album-stage-cover" hidden>
-                <img src="image/3_Portada_Gravity.png" alt="Portada del álbum Gravity de AMADA" class="album-cover" loading="lazy" decoding="async">
+                <img src="image/3_Portada_Gravity.webp" alt="Portada del álbum Gravity de AMADA" class="album-cover" loading="eager" decoding="sync">
             </span>
         </button>
     </div>
@@ -361,14 +374,6 @@
 <footer>
     <div class="footer-content">
         <a href="#hero" class="footer-logo" aria-label="AMADA">AMADA</a>
-        <div class="footer-links">
-            <a href="https://www.tiktok.com/@amadamoondreamer" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="TikTok" title="TikTok">
-                <img src="image/logos/TikTok.png" alt="" class="footer-icon" width="44" height="44" loading="lazy" decoding="async">
-            </a>
-            <a href="https://www.instagram.com/amadamoondreamer" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram" title="Instagram">
-                <img src="image/logos/instagram.png" alt="" class="footer-icon" width="44" height="44" loading="lazy" decoding="async">
-            </a>
-        </div>
     </div>
     <div class="footer-bottom">
         <p data-tr="footer_copy">© 2026 AMADA. Todos los derechos reservados.</p>
