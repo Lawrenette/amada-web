@@ -206,11 +206,12 @@ albumCards.forEach((card) => {
     }
 });
 
-// 6. ESTELA DE ESTRELLAS BRILLANTES (BRILLANTINA) QUE SIGUE AL CURSOR
+// 6. ESTELA DE ESTRELLAS BRILLANTES (BRILLANTINA) QUE SIGUE AL CURSOR (PC) Y DESTELLO AL TOCAR (MÓVIL)
 (() => {
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) return;
+
     const hasFinePointer = window.matchMedia("(pointer: fine)").matches;
-    if (prefersReducedMotion || !hasFinePointer) return;
 
     const canvas = document.createElement("canvas");
     canvas.className = "sparkle-canvas";
@@ -218,7 +219,8 @@ albumCards.forEach((card) => {
     document.body.appendChild(canvas);
 
     const ctx = canvas.getContext("2d");
-    const colors = ["#ffffff", "#ffaee1", "#b178d2", "#a6f3fe", "#F06286"];
+    const colors = ["#b178d2", "#ffaee1", "#a6f3fe"];
+    const touchColors = colors;
     const particles = [];
     const maxParticles = 140;
 
@@ -249,6 +251,8 @@ albumCards.forEach((card) => {
             y: y + (Math.random() - 0.5) * (burst ? 14 : 16),
             vx: Math.cos(angle) * speed,
             vy: Math.sin(angle) * speed + (burst ? 0.15 : 0.35),
+            drag: 0.985,
+            gravity: 0.018,
             size: isStar ? 2.8 + Math.random() * 4.5 : 1 + Math.random() * 2,
             isStar,
             color: colors[Math.floor(Math.random() * colors.length)],
@@ -259,6 +263,38 @@ albumCards.forEach((card) => {
             twinklePhase: Math.random() * Math.PI * 2,
             twinkleSpeed: 0.22 + Math.random() * 0.28
         });
+    }
+
+    // Destello delicado para móvil reutilizando exactamente las mismas estrellas de 4 puntas de PC
+    function spawnTouchBurst(x, y) {
+        const count = 5 + Math.floor(Math.random() * 3); // 5 a 7 estrellitas
+        const baseAngle = Math.random() * Math.PI * 2;
+
+        for (let i = 0; i < count; i++) {
+            if (particles.length >= maxParticles) {
+                particles.shift();
+            }
+            const angle = baseAngle + (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.55;
+            const speed = 0.45 + Math.random() * 0.85;
+            const isStar = i < count - 1 || Math.random() < 0.7;
+            particles.push({
+                x: x + Math.cos(angle) * (4 + Math.random() * 6),
+                y: y + Math.sin(angle) * (4 + Math.random() * 6),
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed,
+                drag: 0.955,
+                gravity: 0.01,
+                size: isStar ? 3.2 + Math.random() * 4.2 : 1.4 + Math.random() * 1.6,
+                isStar,
+                color: touchColors[Math.floor(Math.random() * touchColors.length)],
+                life: 0,
+                maxLife: 32 + Math.random() * 14,
+                rotation: Math.random() * Math.PI,
+                rotSpeed: (Math.random() - 0.5) * 0.07,
+                twinklePhase: Math.random() * Math.PI * 2,
+                twinkleSpeed: 0.24 + Math.random() * 0.24
+            });
+        }
     }
 
     function drawFourPointStar(x, y, outerR, rotation) {
@@ -293,8 +329,9 @@ albumCards.forEach((card) => {
 
             p.x += p.vx;
             p.y += p.vy;
-            p.vy += 0.018; // caída suave tipo brillantina
-            p.vx *= 0.985;
+            p.vy += p.gravity; // caída suave tipo brillantina
+            p.vx *= p.drag;
+            p.vy *= p.drag < 0.98 ? p.drag : 1;
             p.rotation += p.rotSpeed;
 
             const progress = p.life / p.maxLife;
@@ -332,24 +369,32 @@ albumCards.forEach((card) => {
         }
     }
 
-    window.addEventListener("pointermove", (e) => {
-        if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
-        const dx = lastX === null ? 99 : e.clientX - lastX;
-        const dy = lastY === null ? 99 : e.clientY - lastY;
-        const dist = Math.hypot(dx, dy);
+    if (hasFinePointer) {
+        window.addEventListener("pointermove", (e) => {
+            if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+            const dx = lastX === null ? 99 : e.clientX - lastX;
+            const dy = lastY === null ? 99 : e.clientY - lastY;
+            const dist = Math.hypot(dx, dy);
 
-        if (dist >= 6) {
-            const count = Math.min(3, Math.max(1, Math.floor(dist / 14)));
-            for (let i = 0; i < count; i++) {
-                spawnSparkle(e.clientX, e.clientY, false);
+            if (dist >= 6) {
+                const count = Math.min(3, Math.max(1, Math.floor(dist / 14)));
+                for (let i = 0; i < count; i++) {
+                    spawnSparkle(e.clientX, e.clientY, false);
+                }
+                lastX = e.clientX;
+                lastY = e.clientY;
+                ensureLoop();
             }
-            lastX = e.clientX;
-            lastY = e.clientY;
-            ensureLoop();
-        }
-    }, { passive: true });
+        }, { passive: true });
+    }
 
     window.addEventListener("pointerdown", (e) => {
+        if (e.pointerType === "touch") {
+            spawnTouchBurst(e.clientX, e.clientY);
+            ensureLoop();
+            return;
+        }
+        if (!hasFinePointer) return;
         if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
         for (let i = 0; i < 9; i++) {
             spawnSparkle(e.clientX, e.clientY, true);
