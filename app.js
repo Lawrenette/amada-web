@@ -219,7 +219,7 @@ albumCards.forEach((card) => {
     document.body.appendChild(canvas);
 
     const ctx = canvas.getContext("2d");
-    const colors = ["#b178d2", "#ffaee1", "#a6f3fe"];
+    const colors = ["#b178d2", "#ffaee1", "#a6f3fe", "#FFF0A6"];
     const touchColors = colors;
     const particles = [];
     const maxParticles = 140;
@@ -408,14 +408,14 @@ albumCards.forEach((card) => {
     const headings = document.querySelectorAll("#listen h2, #music h2, #lore h2");
     const sparkleLayout = [
         { x: "-14px", y: "18%", size: "11px", color: "#ffaee1", star: true, dur: "2.4s", delay: "0s" },
-        { x: "-4px", y: "82%", size: "3.5px", color: "#ffffff", star: false, dur: "1.9s", delay: "0.7s" },
+        { x: "-4px", y: "82%", size: "3.5px", color: "#FFF0A6", star: false, dur: "1.9s", delay: "0.7s" },
         { x: "18%", y: "-8px", size: "8px", color: "#a6f3fe", star: true, dur: "2.8s", delay: "0.4s" },
         { x: "48%", y: "-10px", size: "3px", color: "#ffffff", star: false, dur: "2.1s", delay: "1.1s" },
         { x: "78%", y: "-6px", size: "9px", color: "#b178d2", star: true, dur: "2.6s", delay: "1.5s" },
         { x: "calc(100% + 14px)", y: "22%", size: "12px", color: "#a6f3fe", star: true, dur: "2.5s", delay: "0.3s" },
-        { x: "calc(100% + 6px)", y: "80%", size: "7px", color: "#F06286", star: true, dur: "2.2s", delay: "1.2s" },
+        { x: "calc(100% + 6px)", y: "80%", size: "8px", color: "#FFF0A6", star: true, dur: "2.2s", delay: "1.2s" },
         { x: "30%", y: "calc(100% + 6px)", size: "3px", color: "#ffaee1", star: false, dur: "2.3s", delay: "0.9s" },
-        { x: "68%", y: "calc(100% + 5px)", size: "8px", color: "#ffffff", star: true, dur: "2.7s", delay: "1.8s" }
+        { x: "68%", y: "calc(100% + 5px)", size: "8px", color: "#FFF0A6", star: true, dur: "2.7s", delay: "1.8s" }
     ];
 
     headings.forEach((heading) => {
@@ -449,7 +449,7 @@ albumCards.forEach((card) => {
     document.body.prepend(canvas);
 
     const ctx = canvas.getContext("2d");
-    const albumColors = ["#b178d2", "#ffaee1", "#a6f3fe"];
+    const albumColors = ["#b178d2", "#ffaee1", "#a6f3fe", "#FFF0A6"];
     let specks = [];
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
@@ -549,7 +549,7 @@ albumCards.forEach((card) => {
 
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const ctx = canvas.getContext("2d");
-    const cascadeColors = ["#b178d2", "#ffaee1", "#a6f3fe"];
+    const cascadeColors = ["#b178d2", "#ffaee1", "#a6f3fe", "#FFF0A6"];
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
     let w = 0;
     let h = 0;
@@ -665,7 +665,7 @@ albumCards.forEach((card) => {
 
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const ctx = canvas.getContext("2d");
-    const albumColors = ["#b178d2", "#ffaee1", "#a6f3fe"];
+    const albumColors = ["#b178d2", "#ffaee1", "#a6f3fe", "#FFF0A6"];
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
     let w = 0;
     let h = 0;
