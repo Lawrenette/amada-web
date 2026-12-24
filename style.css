@@ -1843,11 +1843,11 @@ footer {
     --bubble-color: var(--color-hush);
 
     position: fixed;
-    right: 14px;
-    bottom: 100px;
+    right: 10px;
+    bottom: calc(74px + env(safe-area-inset-bottom));
     z-index: 91;
-    max-width: min(230px, calc(100vw - 28px));
-    padding: 10px 14px;
+    max-width: min(205px, calc(100vw - 24px));
+    padding: 7px 11px;
     border-radius: 14px;
     border: 1px solid var(--bubble-color);
     background-color: color-mix(in oklab, var(--bubble-color) 12%, rgba(16, 16, 26, 0.92));
@@ -1856,7 +1856,7 @@ footer {
     color: var(--bubble-color);
     font-family: 'Montserrat', sans-serif;
     font-size: 12px;
-    line-height: 1.5;
+    line-height: 1.38;
     text-align: center;
     white-space: pre-line;
     box-shadow:
@@ -1872,7 +1872,7 @@ footer {
 .avatar-bubble::after {
     content: "";
     position: absolute;
-    right: 18px;
+    right: 20px;
     bottom: -6px;
     width: 10px;
     height: 10px;
@@ -1889,11 +1889,11 @@ footer {
 
 .mini-avatar {
     position: fixed;
-    right: 14px;
-    bottom: 14px;
+    right: 10px;
+    bottom: calc(8px + env(safe-area-inset-bottom));
     z-index: 90;
-    width: 78px;
-    height: 78px;
+    width: 62px;
+    height: 62px;
     padding: 0;
     border: 0;
     background: transparent;
@@ -2139,6 +2139,7 @@ footer {
         max-width: 265px;
         padding: 11px 16px;
         font-size: 13.5px;
+        line-height: 1.5;
     }
 
     .avatar-bubble::after {

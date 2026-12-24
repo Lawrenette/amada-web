@@ -60,6 +60,7 @@ function aplicarFuenteTilde() {
 }
 
 function cambiarIdioma(idioma) {
+    document.title = "AMADA ✦ Virtual Artist";
     // Cambiar los textos
     elementosATraducir.forEach((elemento) => {
         const clave = elemento.getAttribute("data-tr");
