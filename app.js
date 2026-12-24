@@ -147,12 +147,25 @@ albumCards.forEach((card) => {
         card.querySelector(".album-stage-cover")
     ];
     let step = 0;
+    let flipTimer = null;
+
+    inner.addEventListener("transitionend", (e) => {
+        if (e.propertyName === "transform") {
+            card.classList.remove("is-flipping");
+            clearTimeout(flipTimer);
+        }
+    });
 
     card.addEventListener("click", () => {
         step += 1;
         const stageIdx = step % stages.length;
         const nextStage = stages[stageIdx];
         const incomingFace = step % 2 === 0 ? front : back;
+
+        // Activa will-change: transform solo durante el giro 3D
+        card.classList.add("is-flipping");
+        clearTimeout(flipTimer);
+        flipTimer = setTimeout(() => card.classList.remove("is-flipping"), 720);
 
         // Oculta cualquier etapa previa en la cara entrante y coloca la siguiente
         Array.from(incomingFace.querySelectorAll(":scope > .album-stage")).forEach((child) => {
@@ -710,16 +723,16 @@ albumCards.forEach((card) => {
     if (!avatarEl || !baseImg || !mouthImg) return;
 
     const hairs = [
-        "image/avatar/1.png",
-        "image/avatar/2.png",
-        "image/avatar/3.png",
-        "image/avatar/4.png"
+        "image/avatar/1.webp",
+        "image/avatar/2.webp",
+        "image/avatar/3.webp",
+        "image/avatar/4.webp"
     ];
     // null = boca original del dibujo; boca1 y boca2 = bocas superpuestas
     const mouths = [
         null,
-        "image/avatar/boca1.png",
-        "image/avatar/boca2.png"
+        "image/avatar/boca1.webp",
+        "image/avatar/boca2.webp"
     ];
 
     const bubbleColors = ["#b178d2", "#ffaee1", "#a6f3fe"];

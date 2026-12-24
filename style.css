@@ -1003,8 +1003,8 @@ header > :not(.header-glass-bg):not(.header-glitter-canvas):not(.header-cloud-ed
 
     position: relative;
     z-index: 1;
-    width: min(100%, 280px);
-    aspect-ratio: 1;
+    width: 280px;
+    height: 280px;
     padding: 0;
     border: 0;
     border-radius: 14px;
@@ -1050,6 +1050,16 @@ header > :not(.header-glass-bg):not(.header-glitter-canvas):not(.header-cloud-ed
     -webkit-transform-style: preserve-3d;
     transform-style: preserve-3d;
     transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.album-card.is-flipping .album-card-inner {
+    will-change: transform;
+}
+
+@media (hover: hover) {
+    .album-card:hover .album-card-inner {
+        will-change: transform;
+    }
 }
 
 .album-face {
@@ -1126,10 +1136,16 @@ header > :not(.header-glass-bg):not(.header-glitter-canvas):not(.header-cloud-ed
     align-items: center;
 }
 
-/* El texto siempre queda por encima de las estrellas foil (z-index: 2) */
+/* El texto y la portada siempre quedan por encima de las capas decorativas */
 .album-stage-title,
-.album-stage-desc {
+.album-stage-desc,
+.album-stage-cover {
     z-index: 3;
+}
+
+/* En la portada no se superpone ninguna capa de brillo/filtro foil */
+.album-face:has(.album-stage-cover) .album-holo {
+    display: none;
 }
 
 .album-stage-title {
@@ -1335,12 +1351,10 @@ header > :not(.header-glass-bg):not(.header-glitter-canvas):not(.header-cloud-ed
         mask-repeat: no-repeat;
         -webkit-mask-position: 0% 50%;
         mask-position: 0% 50%;
-        will-change: mask-position, -webkit-mask-position;
         animation: holoTouchSweep 14s ease-in-out infinite;
     }
 
     .album-card:not(.coming-soon) .album-holo-foil {
-        will-change: background-position;
         animation: holoTouchColor 14s ease-in-out infinite;
     }
 
@@ -2055,6 +2069,7 @@ footer {
 
     .album-card {
         width: 250px;
+        height: 250px;
     }
 
     #lore {
