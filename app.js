@@ -60,6 +60,7 @@ function aplicarFuenteTilde() {
 }
 
 function cambiarIdioma(idioma) {
+    document.documentElement.lang = idioma;
     document.title = "AMADA ✦ Virtual Artist";
     // Cambiar los textos
     elementosATraducir.forEach((elemento) => {
@@ -92,14 +93,42 @@ function cambiarIdioma(idioma) {
     }
 }
 
-// 4. ESCUCHAR LOS CLICS EN EL BOTÓN DE IDIOMA (alterna ES <-> EN al tocar cualquier parte)
+// 4. DETECCIÓN AUTOMÁTICA DE IDIOMA + PERSISTENCIA EN LOCALSTORAGE
+const LANG_STORAGE_KEY = "amada_lang";
+
+function obtenerIdiomaInicial() {
+    try {
+        const guardado = localStorage.getItem(LANG_STORAGE_KEY);
+        if (guardado === "es" || guardado === "en") {
+            return guardado;
+        }
+    } catch (_) {
+        // Ignorar si localStorage no está disponible (ej. modo privado estricto)
+    }
+
+    const navLang = (navigator.language || navigator.userLanguage || "").toLowerCase();
+    return navLang.startsWith("es") ? "es" : "en";
+}
+
+function guardarIdioma(idioma) {
+    try {
+        localStorage.setItem(LANG_STORAGE_KEY, idioma);
+    } catch (_) {
+        // Ignorar si localStorage no está disponible
+    }
+}
+
+// Escuchar los clics en el botón de idioma (alterna ES <-> EN y guarda la preferencia)
 if (langSwitch) {
     langSwitch.addEventListener("click", () => {
-        const isEn = btnEn.classList.contains("active");
-        cambiarIdioma(isEn ? "es" : "en");
+        const nextLang = btnEn.classList.contains("active") ? "es" : "en";
+        guardarIdioma(nextLang);
+        cambiarIdioma(nextLang);
     });
 }
-aplicarFuenteTilde();
+
+// Aplicar idioma inicial al cargar la página
+cambiarIdioma(obtenerIdiomaInicial());
 
 // Pausar / reanudar video de fondo (mostrando amada-fondo.jpg al pausar)
 const heroSection = document.getElementById("hero");
