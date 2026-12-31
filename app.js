@@ -130,7 +130,7 @@ if (langSwitch) {
 // Aplicar idioma inicial al cargar la página
 cambiarIdioma(obtenerIdiomaInicial());
 
-// Pausar / reanudar video de fondo (mostrando amada-fondo.jpg al pausar)
+// Pausar / reanudar video de fondo (mostrando amada-fondo2.jpeg al pausar)
 const heroSection = document.getElementById("hero");
 const heroVideo = document.querySelector(".hero-video");
 const btnHeroVideo = document.getElementById("btn-hero-video");

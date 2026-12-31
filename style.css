@@ -622,7 +622,7 @@ header > :not(.header-glass-bg):not(.header-glitter-canvas):not(.header-cloud-ed
     align-items: center;
     text-align: center;
     background-color: var(--bg-fondo);
-    background-image: url('image/amada-fondo.jpg');
+    background-image: url('image/amada-fondo2.jpeg');
     background-size: cover;
     background-position: 80% center;
 }
